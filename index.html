@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Laudo Completo — BI-RADS Mamografia</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">MG</span>
+    <div>
+      <h1>Laudo Completo — BI-RADS Mamografia</h1>
+      <p class="subtitle">Estruturação de laudo conforme ACR BI-RADS Atlas, 5ª edição</p>
+    </div>
+  </div>
+  <div class="actions">
+    <button type="button" id="btn-copy" class="btn primary">Copiar laudo</button>
+    <button type="button" id="btn-print" class="btn">Imprimir</button>
+    <button type="button" id="btn-reset" class="btn ghost">Limpar</button>
+  </div>
+</header>
+
+<main class="layout">
+  <form id="laudo-form" class="form" autocomplete="off">
+
+    <!-- 1. IDENTIFICAÇÃO -->
+    <details class="section" open>
+      <summary><span class="num">1</span> Identificação</summary>
+      <div class="grid two">
+        <label>Nome do paciente
+          <input type="text" name="paciente" placeholder="Nome completo" />
+        </label>
+        <label>Idade
+          <input type="number" name="idade" min="0" max="120" placeholder="anos" />
+        </label>
+        <label>Data do exame
+          <input type="date" name="dataExame" />
+        </label>
+        <label>Médico solicitante
+          <input type="text" name="solicitante" placeholder="Dr(a). ..." />
+        </label>
+      </div>
+    </details>
+
+    <!-- 2. INDICAÇÃO CLÍNICA -->
+    <details class="section" open>
+      <summary><span class="num">2</span> Indicação clínica</summary>
+      <div class="grid">
+        <fieldset class="inline">
+          <legend>Tipo de exame</legend>
+          <label class="chip"><input type="radio" name="indicacao" value="rastreamento" checked /> Rastreamento</label>
+          <label class="chip"><input type="radio" name="indicacao" value="diagnostico" /> Diagnóstico</label>
+          <label class="chip"><input type="radio" name="indicacao" value="acompanhamento" /> Acompanhamento</label>
+          <label class="chip"><input type="radio" name="indicacao" value="pre-operatorio" /> Pré-operatório</label>
+        </fieldset>
+        <label>Queixa / informação clínica
+          <textarea name="indicacaoTexto" rows="2" placeholder="Ex.: nódulo palpável em QSL D, descarga papilar, antecedente familiar..."></textarea>
+        </label>
+      </div>
+    </details>
+
+    <!-- 3. TÉCNICA / MÉTODO -->
+    <details class="section" open>
+      <summary><span class="num">3</span> Técnica / Método</summary>
+      <div class="grid">
+        <fieldset class="inline">
+          <legend>Modalidade</legend>
+          <label class="chip"><input type="radio" name="modalidade" value="2d" checked /> Mamografia digital (2D)</label>
+          <label class="chip"><input type="radio" name="modalidade" value="3d" /> Tomossíntese (3D)</label>
+          <label class="chip"><input type="radio" name="modalidade" value="2d3d" /> 2D + Tomossíntese</label>
+          <label class="chip"><input type="radio" name="modalidade" value="sintetizada" /> 2D sintetizada + 3D</label>
+        </fieldset>
+        <fieldset class="inline">
+          <legend>Incidências de rotina</legend>
+          <label class="chip"><input type="checkbox" name="incidencia" value="CC" checked /> CC bilateral</label>
+          <label class="chip"><input type="checkbox" name="incidencia" value="MLO" checked /> MLO bilateral</label>
+        </fieldset>
+        <fieldset class="inline">
+          <legend>Incidências complementares</legend>
+          <label class="chip"><input type="checkbox" name="incidenciaExtra" value="compressao" /> Compressão localizada</label>
+          <label class="chip"><input type="checkbox" name="incidenciaExtra" value="magnificada" /> Magnificada</label>
+          <label class="chip"><input type="checkbox" name="incidenciaExtra" value="cleopatra" /> Cleopatra</label>
+          <label class="chip"><input type="checkbox" name="incidenciaExtra" value="axilar" /> Axilar</label>
+          <label class="chip"><input type="checkbox" name="incidenciaExtra" value="rolada" /> Rolada</label>
+          <label class="chip"><input type="checkbox" name="incidenciaExtra" value="tangencial" /> Tangencial</label>
+        </fieldset>
+        <fieldset class="inline">
+          <legend>Qualidade do exame</legend>
+          <label class="chip"><input type="radio" name="qualidade" value="adequado" checked /> Adequado</label>
+          <label class="chip"><input type="radio" name="qualidade" value="limitado" /> Limitado</label>
+          <label class="chip"><input type="radio" name="qualidade" value="inadequado" /> Inadequado</label>
+        </fieldset>
+      </div>
+    </details>
+
+    <!-- 4. COMPARAÇÃO -->
+    <details class="section">
+      <summary><span class="num">4</span> Comparação com exames anteriores</summary>
+      <div class="grid two">
+        <fieldset class="inline">
+          <legend>Há exames prévios?</legend>
+          <label class="chip"><input type="radio" name="comparacao" value="nao" checked /> Não disponíveis</label>
+          <label class="chip"><input type="radio" name="comparacao" value="sim" /> Sim, comparado</label>
+        </fieldset>
+        <label>Data do exame anterior
+          <input type="date" name="dataAnterior" />
+        </label>
+        <label class="full">Observações sobre a comparação
+          <textarea name="comparacaoObs" rows="2" placeholder="Ex.: estável em relação ao exame prévio; surgimento de nova assimetria focal em..."></textarea>
+        </label>
+      </div>
+    </details>
+
+    <!-- 5. COMPOSIÇÃO MAMÁRIA (ACR) -->
+    <details class="section" open>
+      <summary><span class="num">5</span> Composição mamária (ACR)</summary>
+      <fieldset class="stack">
+        <label class="row"><input type="radio" name="composicao" value="A" />
+          <span><b>A.</b> As mamas são predominantemente adiposas.</span>
+        </label>
+        <label class="row"><input type="radio" name="composicao" value="B" checked />
+          <span><b>B.</b> Há áreas dispersas de densidades fibroglandulares.</span>
+        </label>
+        <label class="row"><input type="radio" name="composicao" value="C" />
+          <span><b>C.</b> Mamas heterogeneamente densas, o que pode obscurecer pequenas massas.</span>
+        </label>
+        <label class="row"><input type="radio" name="composicao" value="D" />
+          <span><b>D.</b> Mamas extremamente densas, o que diminui a sensibilidade da mamografia.</span>
+        </label>
+      </fieldset>
+    </details>
+
+    <!-- 6. ACHADOS — DIREITA -->
+    <details class="section">
+      <summary><span class="num">6</span> Achados — Mama Direita</summary>
+      <div class="findings" data-side="D"></div>
+    </details>
+
+    <!-- 7. ACHADOS — ESQUERDA -->
+    <details class="section">
+      <summary><span class="num">7</span> Achados — Mama Esquerda</summary>
+      <div class="findings" data-side="E"></div>
+    </details>
+
+    <!-- 8. ACHADOS ASSOCIADOS -->
+    <details class="section">
+      <summary><span class="num">8</span> Achados associados</summary>
+      <div class="grid two">
+        <fieldset class="stack">
+          <legend>Mama direita</legend>
+          <label><input type="checkbox" name="assoc_D" value="retracaoCutanea" /> Retração cutânea</label>
+          <label><input type="checkbox" name="assoc_D" value="espessamentoCutaneo" /> Espessamento cutâneo</label>
+          <label><input type="checkbox" name="assoc_D" value="retracaoMamilar" /> Retração mamilar</label>
+          <label><input type="checkbox" name="assoc_D" value="espessamentoTrabecular" /> Espessamento trabecular</label>
+          <label><input type="checkbox" name="assoc_D" value="linfonodoAxilar" /> Linfonodos axilares de aspecto suspeito</label>
+        </fieldset>
+        <fieldset class="stack">
+          <legend>Mama esquerda</legend>
+          <label><input type="checkbox" name="assoc_E" value="retracaoCutanea" /> Retração cutânea</label>
+          <label><input type="checkbox" name="assoc_E" value="espessamentoCutaneo" /> Espessamento cutâneo</label>
+          <label><input type="checkbox" name="assoc_E" value="retracaoMamilar" /> Retração mamilar</label>
+          <label><input type="checkbox" name="assoc_E" value="espessamentoTrabecular" /> Espessamento trabecular</label>
+          <label><input type="checkbox" name="assoc_E" value="linfonodoAxilar" /> Linfonodos axilares de aspecto suspeito</label>
+        </fieldset>
+      </div>
+    </details>
+
+    <!-- 9. CATEGORIA BI-RADS -->
+    <details class="section" open>
+      <summary><span class="num">9</span> Categoria BI-RADS</summary>
+      <fieldset class="stack birads">
+        <label class="row"><input type="radio" name="birads" value="0" />
+          <span><b>0 —</b> Avaliação incompleta. Necessita imagens adicionais e/ou exames anteriores.</span>
+        </label>
+        <label class="row"><input type="radio" name="birads" value="1" checked />
+          <span><b>1 —</b> Negativo. Risco de malignidade essencialmente 0%.</span>
+        </label>
+        <label class="row"><input type="radio" name="birads" value="2" />
+          <span><b>2 —</b> Achados benignos. Risco de malignidade essencialmente 0%.</span>
+        </label>
+        <label class="row"><input type="radio" name="birads" value="3" />
+          <span><b>3 —</b> Provavelmente benigno. Risco de malignidade &gt; 0% e ≤ 2%.</span>
+        </label>
+        <label class="row"><input type="radio" name="birads" value="4A" />
+          <span><b>4A —</b> Suspeita baixa de malignidade (&gt; 2% a ≤ 10%).</span>
+        </label>
+        <label class="row"><input type="radio" name="birads" value="4B" />
+          <span><b>4B —</b> Suspeita moderada de malignidade (&gt; 10% a ≤ 50%).</span>
+        </label>
+        <label class="row"><input type="radio" name="birads" value="4C" />
+          <span><b>4C —</b> Suspeita alta de malignidade (&gt; 50% a &lt; 95%).</span>
+        </label>
+        <label class="row"><input type="radio" name="birads" value="5" />
+          <span><b>5 —</b> Altamente sugestivo de malignidade (≥ 95%).</span>
+        </label>
+        <label class="row"><input type="radio" name="birads" value="6" />
+          <span><b>6 —</b> Malignidade comprovada por biópsia.</span>
+        </label>
+      </fieldset>
+    </details>
+
+    <!-- 10. CONDUTA -->
+    <details class="section" open>
+      <summary><span class="num">10</span> Conduta / Recomendação</summary>
+      <div class="grid">
+        <p class="hint" id="condutaHint">A conduta sugerida é atualizada automaticamente conforme a categoria BI-RADS selecionada. Você pode ajustar abaixo.</p>
+        <label>Texto da recomendação
+          <textarea name="conduta" rows="3"></textarea>
+        </label>
+      </div>
+    </details>
+  </form>
+
+  <aside class="preview-pane">
+    <div class="preview-head">
+      <h2>Pré-visualização do laudo</h2>
+      <span id="copy-status" class="copy-status" aria-live="polite"></span>
+    </div>
+    <pre id="preview" class="preview"></pre>
+  </aside>
+</main>
+
+<footer class="footer">
+  <p>Ferramenta de apoio à elaboração de laudos. Não substitui o julgamento clínico do médico radiologista. Baseada no ACR BI-RADS® Atlas, 5ª edição.</p>
+</footer>
+
+<template id="tpl-findings">
+  <!-- MASSAS -->
+  <details class="finding">
+    <summary>Massa / nódulo</summary>
+    <label class="full"><input type="checkbox" data-toggle="massa" /> Presença de massa</label>
+    <div class="finding-body" data-block="massa">
+      <div class="grid two">
+        <label>Forma
+          <select name="massa_forma">
+            <option value="">—</option>
+            <option value="oval">Oval</option>
+            <option value="redonda">Redonda</option>
+            <option value="irregular">Irregular</option>
+          </select>
+        </label>
+        <label>Margens
+          <select name="massa_margens">
+            <option value="">—</option>
+            <option value="circunscritas">Circunscritas</option>
+            <option value="obscurecidas">Obscurecidas</option>
+            <option value="microlobuladas">Microlobuladas</option>
+            <option value="indistintas">Indistintas</option>
+            <option value="espiculadas">Espiculadas</option>
+          </select>
+        </label>
+        <label>Densidade
+          <select name="massa_densidade">
+            <option value="">—</option>
+            <option value="alta">Alta densidade</option>
+            <option value="igual">Igual densidade</option>
+            <option value="baixa">Baixa densidade (não gordurosa)</option>
+            <option value="gordurosa">Contendo gordura</option>
+          </select>
+        </label>
+        <label>Tamanho (mm)
+          <input type="number" name="massa_tamanho" min="0" step="0.1" />
+        </label>
+        <label>Quadrante
+          <select name="massa_quadrante">
+            <option value="">—</option>
+            <option value="QSL">QSL — quadrante superior lateral</option>
+            <option value="QIL">QIL — quadrante inferior lateral</option>
+            <option value="QSM">QSM — quadrante superior medial</option>
+            <option value="QIM">QIM — quadrante inferior medial</option>
+            <option value="UQSup">União dos quadrantes superiores</option>
+            <option value="UQInf">União dos quadrantes inferiores</option>
+            <option value="UQLat">União dos quadrantes laterais</option>
+            <option value="UQMed">União dos quadrantes mediais</option>
+            <option value="retroareolar">Retroareolar</option>
+            <option value="prolongamento">Prolongamento axilar</option>
+          </select>
+        </label>
+        <label>Hora do relógio
+          <select name="massa_hora">
+            <option value="">—</option>
+            <option>1h</option><option>2h</option><option>3h</option>
+            <option>4h</option><option>5h</option><option>6h</option>
+            <option>7h</option><option>8h</option><option>9h</option>
+            <option>10h</option><option>11h</option><option>12h</option>
+          </select>
+        </label>
+        <label>Profundidade
+          <select name="massa_profundidade">
+            <option value="">—</option>
+            <option value="anterior">Terço anterior</option>
+            <option value="medio">Terço médio</option>
+            <option value="posterior">Terço posterior</option>
+          </select>
+        </label>
+        <label>Distância do mamilo (cm)
+          <input type="number" name="massa_distancia" min="0" step="0.1" />
+        </label>
+      </div>
+    </div>
+  </details>
+
+  <!-- CALCIFICAÇÕES -->
+  <details class="finding">
+    <summary>Calcificações</summary>
+    <label class="full"><input type="checkbox" data-toggle="calc" /> Presença de calcificações</label>
+    <div class="finding-body" data-block="calc">
+      <fieldset class="stack">
+        <legend>Tipicamente benignas</legend>
+        <label><input type="checkbox" name="calc_benigna" value="cutaneas" /> Cutâneas</label>
+        <label><input type="checkbox" name="calc_benigna" value="vasculares" /> Vasculares</label>
+        <label><input type="checkbox" name="calc_benigna" value="grosseiras" /> Grosseiras (popcorn-like)</label>
+        <label><input type="checkbox" name="calc_benigna" value="bastonete" /> Grandes em bastonete</label>
+        <label><input type="checkbox" name="calc_benigna" value="redondas" /> Redondas</label>
+        <label><input type="checkbox" name="calc_benigna" value="cascaOvo" /> Em casca de ovo / parede de cisto oleoso</label>
+        <label><input type="checkbox" name="calc_benigna" value="leiteCalcio" /> Com leite de cálcio</label>
+        <label><input type="checkbox" name="calc_benigna" value="suturas" /> Em fios de sutura</label>
+        <label><input type="checkbox" name="calc_benigna" value="distroficas" /> Distróficas</label>
+      </fieldset>
+      <fieldset class="stack">
+        <legend>Morfologia suspeita</legend>
+        <label><input type="checkbox" name="calc_suspeita" value="amorfas" /> Amorfas</label>
+        <label><input type="checkbox" name="calc_suspeita" value="grosseiraHeterogenea" /> Grosseiras heterogêneas</label>
+        <label><input type="checkbox" name="calc_suspeita" value="finaPleomorfica" /> Finas pleomórficas</label>
+        <label><input type="checkbox" name="calc_suspeita" value="finaLinear" /> Finas lineares ou finas lineares ramificadas</label>
+      </fieldset>
+      <div class="grid two">
+        <label>Distribuição
+          <select name="calc_distribuicao">
+            <option value="">—</option>
+            <option value="difusa">Difusa</option>
+            <option value="regional">Regional</option>
+            <option value="agrupada">Agrupada (cluster)</option>
+            <option value="linear">Linear</option>
+            <option value="segmentar">Segmentar</option>
+          </select>
+        </label>
+        <label>Quadrante
+          <select name="calc_quadrante">
+            <option value="">—</option>
+            <option value="QSL">QSL</option><option value="QIL">QIL</option>
+            <option value="QSM">QSM</option><option value="QIM">QIM</option>
+            <option value="UQSup">União dos quadrantes superiores</option>
+            <option value="UQInf">União dos quadrantes inferiores</option>
+            <option value="UQLat">União dos quadrantes laterais</option>
+            <option value="UQMed">União dos quadrantes mediais</option>
+            <option value="retroareolar">Retroareolar</option>
+            <option value="prolongamento">Prolongamento axilar</option>
+          </select>
+        </label>
+        <label>Hora do relógio
+          <select name="calc_hora">
+            <option value="">—</option>
+            <option>1h</option><option>2h</option><option>3h</option>
+            <option>4h</option><option>5h</option><option>6h</option>
+            <option>7h</option><option>8h</option><option>9h</option>
+            <option>10h</option><option>11h</option><option>12h</option>
+          </select>
+        </label>
+        <label>Distância do mamilo (cm)
+          <input type="number" name="calc_distancia" min="0" step="0.1" />
+        </label>
+      </div>
+    </div>
+  </details>
+
+  <!-- DISTORÇÃO ARQUITETURAL -->
+  <details class="finding">
+    <summary>Distorção arquitetural</summary>
+    <label class="full"><input type="checkbox" data-toggle="distor" /> Presença de distorção arquitetural</label>
+    <div class="finding-body" data-block="distor">
+      <div class="grid two">
+        <label>Quadrante
+          <select name="distor_quadrante">
+            <option value="">—</option>
+            <option value="QSL">QSL</option><option value="QIL">QIL</option>
+            <option value="QSM">QSM</option><option value="QIM">QIM</option>
+            <option value="UQSup">União dos quadrantes superiores</option>
+            <option value="UQInf">União dos quadrantes inferiores</option>
+            <option value="UQLat">União dos quadrantes laterais</option>
+            <option value="UQMed">União dos quadrantes mediais</option>
+            <option value="retroareolar">Retroareolar</option>
+            <option value="prolongamento">Prolongamento axilar</option>
+          </select>
+        </label>
+        <label>Hora do relógio
+          <select name="distor_hora">
+            <option value="">—</option>
+            <option>1h</option><option>2h</option><option>3h</option>
+            <option>4h</option><option>5h</option><option>6h</option>
+            <option>7h</option><option>8h</option><option>9h</option>
+            <option>10h</option><option>11h</option><option>12h</option>
+          </select>
+        </label>
+        <label>Profundidade
+          <select name="distor_profundidade">
+            <option value="">—</option>
+            <option value="anterior">Terço anterior</option>
+            <option value="medio">Terço médio</option>
+            <option value="posterior">Terço posterior</option>
+          </select>
+        </label>
+        <label>Distância do mamilo (cm)
+          <input type="number" name="distor_distancia" min="0" step="0.1" />
+        </label>
+      </div>
+    </div>
+  </details>
+
+  <!-- ASSIMETRIA -->
+  <details class="finding">
+    <summary>Assimetria</summary>
+    <label class="full"><input type="checkbox" data-toggle="assim" /> Presença de assimetria</label>
+    <div class="finding-body" data-block="assim">
+      <div class="grid two">
+        <label>Tipo
+          <select name="assim_tipo">
+            <option value="">—</option>
+            <option value="assimetria">Assimetria</option>
+            <option value="global">Assimetria global</option>
+            <option value="focal">Assimetria focal</option>
+            <option value="desenvolvimento">Assimetria em desenvolvimento</option>
+          </select>
+        </label>
+        <label>Quadrante
+          <select name="assim_quadrante">
+            <option value="">—</option>
+            <option value="QSL">QSL</option><option value="QIL">QIL</option>
+            <option value="QSM">QSM</option><option value="QIM">QIM</option>
+            <option value="UQSup">União dos quadrantes superiores</option>
+            <option value="UQInf">União dos quadrantes inferiores</option>
+            <option value="UQLat">União dos quadrantes laterais</option>
+            <option value="UQMed">União dos quadrantes mediais</option>
+            <option value="retroareolar">Retroareolar</option>
+            <option value="prolongamento">Prolongamento axilar</option>
+          </select>
+        </label>
+        <label>Hora do relógio
+          <select name="assim_hora">
+            <option value="">—</option>
+            <option>1h</option><option>2h</option><option>3h</option>
+            <option>4h</option><option>5h</option><option>6h</option>
+            <option>7h</option><option>8h</option><option>9h</option>
+            <option>10h</option><option>11h</option><option>12h</option>
+          </select>
+        </label>
+        <label>Profundidade
+          <select name="assim_profundidade">
+            <option value="">—</option>
+            <option value="anterior">Terço anterior</option>
+            <option value="medio">Terço médio</option>
+            <option value="posterior">Terço posterior</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </details>
+
+  <label class="full">Observações adicionais (texto livre)
+    <textarea name="obs" rows="2" placeholder="Outros achados ou descrições complementares para esta mama..."></textarea>
+  </label>
+</template>
+
+<script src="app.js" defer></script>
+</body>
+</html>
